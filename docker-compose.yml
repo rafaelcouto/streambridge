@@ -1,0 +1,10 @@
+services:
+  streambridge:
+    build: .
+    image: streambridge:latest
+    container_name: streambridge
+    restart: unless-stopped
+    environment:
+      PORT: 7000
+    ports:
+      - "${HOST_PORT:-7000}:7000"

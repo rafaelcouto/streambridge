@@ -228,6 +228,23 @@ npm start
 # Server will be available at
 # http://localhost:7000/manifest.json
 ```
+
+#### Run with Docker
+
+```bash
+# Using Docker Compose (recommended)
+docker compose up -d --build
+
+# Or with plain Docker
+docker build -t streambridge .
+docker run -d --name streambridge -p 7000:7000 --restart unless-stopped streambridge
+
+# Server will be available at
+# http://localhost:7000/manifest.json
+```
+
+Set `HOST_PORT` to expose a different host port (e.g. `HOST_PORT=8080 docker compose up -d`). Stremio requires addons to be served over **HTTPS** unless they run on `localhost`, so put the container behind a reverse proxy (Caddy, nginx, Traefik) for public use.
+
 ---
 ## 🛠 Tech Stack
 
